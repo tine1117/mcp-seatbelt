@@ -18,12 +18,23 @@ describe("dashboard failure states", () => {
   it("renders a connection error with endpoint context when an API request fails", async () => {
     installApiFailure("/api/runs", 503);
 
-    const { document } = await renderComponent(<App />);
+    const { document, window } = await renderComponent(<App />, { withStyles: true });
     await flushReact();
 
-    expect(document.querySelector(".load-error")?.textContent).toBe(
+    const loadError = document.querySelector<HTMLElement>(".load-error");
+    const loadErrorIcon = document.querySelector<HTMLElement>(".load-error__icon");
+    const loadErrorMessage = document.querySelector<HTMLElement>(".load-error__message");
+    const workbench = document.querySelector<HTMLElement>(".workbench");
+
+    expect(loadError?.textContent).toBe(
       "Dashboard connection issue: /api/runs request failed: 503"
     );
+    expect(workbench?.classList.contains("workbench--has-load-error")).toBe(true);
+    expect(window.getComputedStyle(loadError!).alignItems).toBe("center");
+    expect(window.getComputedStyle(loadError!).textAlign).toBe("center");
+    expect(window.getComputedStyle(loadErrorIcon!).width).toBe("26px");
+    expect(window.getComputedStyle(loadErrorIcon!).height).toBe("26px");
+    expect(window.getComputedStyle(loadErrorMessage!).alignSelf).toBe("center");
     expect(getByAriaLabel(document, "Effective seatbelt config").textContent).toContain("F:/tmp/project");
     expect(getByAriaLabel(document, "Runs").textContent).toContain("No run selected");
     expect(getByAriaLabel(document, "MCP event timeline").textContent).toContain("No events match this filter.");

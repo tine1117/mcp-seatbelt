@@ -319,13 +319,42 @@ pre {
   right: 24px;
   bottom: 24px;
   z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   max-width: 420px;
   border: 1px solid #fecaca;
   border-radius: 8px;
-  padding: 10px 12px;
+  padding: 12px 14px;
   background: #fff1f2;
   color: #991b1b;
   font-size: 13px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.load-error__icon {
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #fca5a5;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #b91c1c;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.load-error__icon::before {
+  content: "!";
+}
+
+.load-error__message {
+  align-self: center;
 }
 
 .timeline {
@@ -685,6 +714,13 @@ button.event-row:hover,
 }
 
 @media (max-width: 720px) {
+  .load-error {
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    max-width: none;
+  }
+
   .dashboard-backdrop {
     padding: 0;
   }
@@ -701,6 +737,10 @@ button.event-row:hover,
   .inspector,
   .sidebar {
     padding: 16px;
+  }
+
+  .workbench--has-load-error .inspector {
+    padding-bottom: 112px;
   }
 
   .inspector-heading,

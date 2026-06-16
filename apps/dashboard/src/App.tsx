@@ -176,8 +176,13 @@ export function App() {
             isLoading={runsLoading}
             onSelectRun={setSelectedRunId}
           />
-          <div className="workbench">
-            {loadError ? <p className="load-error">Dashboard connection issue: {loadError}</p> : null}
+          <div className={`workbench${loadError ? " workbench--has-load-error" : ""}`}>
+            {loadError ? (
+              <p className="load-error">
+                <span className="load-error__icon" aria-hidden="true" />
+                <span className="load-error__message">Dashboard connection issue: {loadError}</span>
+              </p>
+            ) : null}
             <EventTimeline
               events={events}
               selectedEvent={selectedEvent}
